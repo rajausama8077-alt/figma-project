@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area | Browse Everything</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-olive: #465a16;
+            /* Found in buttons: 1, 9 */
+            --sage-accent: #98a77c;
+            /* Shelf background: 1, 6621e7 */
+            --light-lime: #e1e9d0;
+            /* Secondary buttons: 3, 4, 7 */
+            --text-main: #000000;
+            --text-secondary: #666666;
+            --border: #eeeeee;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            background: #fff;
+        }
+
+        h1,
+        h2,
+        h3,
+        .serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        .label {
+            color: var(--primary-olive);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: capitalize;
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        /* NAVIGATION */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 5%;
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.904);
+            z-index: 1000;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .btn-pill {
+            background: var(--primary-olive);
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 10vw, 7.5rem);
+            line-height: 1.05;
+            margin-bottom: 60px;
+        }
+
+        .hero-image-wrap {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .shelf {
+            background: var(--sage-accent);
+            height: 45%;
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            border-radius: 40px 40px 0 0;
+            z-index: -1;
+        }
+
+        .hero-image-wrap img {
+            width: 100%;
+            display: block;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .trusted {
+            margin-top: 80px;
+            text-align: left;
+        }
+
+        .trusted-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 24px;
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+
+        /* Trusted logos image styling */
+        .trusted-logos img {
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            opacity: 0.6;
+            filter: grayscale(1);
+        }
+
+        /* BENEFITS GRID */
+        .benefits h2 {
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+        }
+
+        .benefits .subtext {
+            color: var(--text-secondary);
+            font-size: 1.25rem;
+            margin-bottom: 80px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+        }
+
+        .benefit-card img {
+            width: 24px;
+            margin-bottom: 20px;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .benefit-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* BIG PICTURE */
+        .big-picture {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .bp-list {
+            margin-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .bp-item {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .bp-num {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .bp-image {
+            width: 100%;
+            border-radius: 32px;
+        }
+
+        /* SPECS TABLE */
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 60px;
+        }
+
+        .specs-table th,
+        .specs-table td {
+            padding: 32px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+
+        .area-col {
+            width: 33%;
+            background: #fafafa;
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            font-weight: 600;
+        }
+
+        .area-top {
+            border-radius: 24px 24px 0 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .area-bottom {
+            border-radius: 0 0 24px 24px;
+        }
+
+        /* TESTIMONIAL SECTION */
+        .testimonial-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .testimonial-container img {
+            width: 100%;
+            border-radius: 32px;
+        }
+
+        .quote-box {
+            padding-right: 20px;
+        }
+
+        .quote-text {
+            font-size: 2.2rem;
+            line-height: 1.3;
+            margin-bottom: 30px;
+        }
+
+        .author-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: block;
+        }
+
+        .author-title {
+            color: var(--text-grey);
+            font-size: 0.9rem;
+        }
+
+        /* HOW-TO */
+        .steps-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 100px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+        }
+
+        .step-num {
+            font-size: 5.5rem;
+            color: #ddd;
+            margin-bottom: 40px;
+            display: block;
+            font-weight: 400;
+        }
+
+        .btn-light {
+            background: var(--light-lime);
+            color: var(--text-main);
+            padding: 12px 32px;
+            border-radius: 100px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* CONTACT & FOOTER */
+        .contact {
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 4.5rem;
+            margin-bottom: 24px;
+        }
+
+        .contact p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 48px;
+        }
+
+        footer {
+            padding: 60px 5%;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .footer-logo {
+            font-size: 40px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .footer-bottom {
+            color: var(--text-secondary);
+            font-size: 12px;
+            display: flex;
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+
+            .nav-links,
+            .btn-pill {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .big-picture,
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* ============================= */
+            /* RESPONSIVE ENHANCEMENTS */
+            /* ============================= */
+
+            /* Tablets (<= 1024px) */
+            @media (max-width: 1024px) {
+
+                .hero h1 {
+                    font-size: clamp(3rem, 8vw, 5.5rem);
+                }
+
+                .big-picture {
+                    grid-template-columns: 1fr;
+                    gap: 60px;
+                }
+
+                .testimonial-container {
+                    grid-template-columns: 1fr;
+                    gap: 60px;
+                }
+
+                .steps-grid {
+                    grid-template-columns: 1fr;
+                    gap: 50px;
+                }
+
+                .steps-header {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 30px;
+                }
+
+                .contact h2 {
+                    font-size: 3.5rem;
+                }
+            }
+
+            /* Mobile (<= 768px) */
+            @media (max-width: 768px) {
+
+                nav {
+                    padding: 20px 5%;
+                }
+
+                .hero {
+                    padding-top: 40px;
+                }
+
+                .hero h1 {
+                    font-size: 3rem;
+                    margin-bottom: 40px;
+                }
+
+                .trusted {
+                    text-align: center;
+                }
+
+                .trusted-logos {
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 20px;
+                }
+
+                .benefits h2 {
+                    font-size: 2.5rem;
+                }
+
+                .benefits .subtext {
+                    font-size: 1.1rem;
+                    margin-bottom: 50px;
+                }
+
+                .grid-4 {
+                    gap: 30px;
+                }
+
+                .quote-text {
+                    font-size: 1.8rem;
+                }
+
+                .step-num {
+                    font-size: 4rem;
+                    margin-bottom: 25px;
+                }
+
+                .steps-header h2 {
+                    font-size: 3.5rem;
+                }
+
+                .contact h2 {
+                    font-size: 3rem;
+                }
+
+                .contact a.btn-pill {
+                    width: 100%;
+                }
+
+                footer {
+                    flex-direction: column;
+                    gap: 30px;
+                    align-items: flex-start;
+                }
+            }
+
+            /* Small Mobile (<= 480px) */
+            @media (max-width: 480px) {
+
+                .hero h1 {
+                    font-size: 2.5rem;
+                }
+
+                h2 {
+                    font-size: 2.2rem !important;
+                }
+
+                .label {
+                    font-size: 12px;
+                }
+
+                .quote-text {
+                    font-size: 1.5rem;
+                }
+
+                .contact h2 {
+                    font-size: 2.4rem;
+                }
+
+                .footer-bottom {
+                    flex-wrap: wrap;
+                    gap: 12px;
+                }
+            }
+
+        }
+
+        /* ============================= */
+        /* PARTIAL FIXED NAVIGATION */
+        /* ============================= */
+
+        nav {
+            position: relative;
+            /* allow inner fixed element */
+        }
+
+        /* Fixed center nav links */
+        .nav-links {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1001;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 32px;
+            border-radius: 100px;
+        }
+
+        /* Allow logo & button to scroll normally */
+        .logo,
+        .btn-pill {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Offset scrolling for fixed nav links */
+        section[id] {
+            scroll-margin-top: 120px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo serif" style="font-size: 24px; font-weight: 600;">Area</div>
+        <div class="nav-links">
+            <a href="#benefits">Benefits</a>
+            <a href="#specs">Specifications</a>
+            <a href="#how-to">How-to</a>
+            <a href="#contact">Contact Us</a>
+        </div>
+        <a href="#" class="btn-pill">Learn More ↗</a>
+    </nav>
+
+    <header class="hero container">
+        <h1>Browse everything.</h1>
+        <div class="hero-image-wrap">
+            <div class="shelf"></div>
+            <img src="2.png" alt="Efficiency Dashboard">
+        </div>
+        </div>
+        <div class="trusted">
+            <p style="font-size: 12px; color: var(--text-secondary);">Trusted by:</p>
+            <div class="trusted-logos">
+                <img src="7.png" alt="Trusted by companies">
+            </div>
+
+        </div>
+    </header>
+
+    <section id="benefits" class="benefits section-padding container">
+        <span class="label">Benefits</span>
+        <h2>We’ve cracked the code.</h2>
+        <p class="subtext">Area provides real insights, without the data overload.</p>
+        <div class="grid-4">
+            <div class="benefit-card">
+                <h3>Amplify Insights</h3>
+                <p>Unlock data-driven decisions with comprehensive analytics, revealing key opportunities for strategic
+                    regional growth.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Global Presence</h3>
+                <p>Manage and track satellite offices, ensuring consistent performance and streamlined operations
+                    everywhere.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Remove Barriers</h3>
+                <p>Adapt to diverse markets with built-in localization for clear communication and enhanced user
+                    experience.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Visualize Growth</h3>
+                <p>Generate precise, visually compelling reports that illustrate your growth trajectories across all
+                    regions.</p>
+            </div>
+        </div>
+        <img src="4.png" class="bp-image" alt="." style="width:100%;margin-top: 3%; border-radius:32px;">
+
+    </section>
+
+    <section class="container section-padding">
+        <div class="big-picture">
+            <div>
+                <h2 style="font-size: 4rem;">See the Big Picture</h2>
+                <p style="color: var(--text-secondary); margin: 24px 0;">Area turns your data into clear, vibrant
+                    visuals that show you exactly what's happening in your region .</p>
+                <div class="bp-list">
+                    <div class="bp-item"><span class="bp-num">01</span> Spot Trends in Seconds</div>
+                    <div class="bp-item"><span class="bp-num">02</span> Get Everyone on the Same Page</div>
+                    <div class="bp-item"><span class="bp-num">03</span> Make Presentations Pop</div>
+                </div>
+                <a href="#" class="btn-light" style="display: inline-block; margin-top: 40px;">Discover More</a>
+            </div>
+            <img src="5.png" class="bp-image" alt="Visuals">
+        </div>
+    </section>
+
+    <section id="specs" class="section-padding container">
+        <center><span class="label">Specs</span>
+            <h2 style="font-size: 4rem;">Why Choose Area?</h2>
+            <p style="color: var(--text-secondary); margin: 24px 0;">You need a solution that keeps up. That's why we
+                developed Area. A developer-friendly approach to
+                streamline your business. .</p>
+
+        </center>
+        <table class="specs-table">
+            <thead>
+                <tr>
+                    <th class="area-col area-top">Area</th>
+                    <th>WebSurge</th>
+                    <th>HyperView</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="area-col">✓ Ultra-fast browsing</td>
+                    <td>✓ Fast browsing</td>
+                    <td>✕ Moderate speeds</td>
+                </tr>
+                <tr>
+                    <td class="area-col">✓ Advanced AI insights</td>
+                    <td>✓ Basic AI tips</td>
+                    <td>✕ No AI assistance</td>
+                </tr>
+                <tr>
+                    <td class="area-col area-bottom">✓ Full UTF-8 support</td>
+                    <td>✕ Potential errors</td>
+                    <td>✕ Partial support</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </section>
+    <section class="section-padding container">
+        <div class="testimonial-container">
+            <img src="1.png" alt="John Smith">
+            <div class="quote-box">
+                <p class="serif quote-text">"I can't imagine running my company without it. Area has completely
+                    transformed our workflow."</p>
+                <span class="author-name">John Smith</span>
+                <span class="author-title">Head of Data at TechFlow</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-to" class="section-padding container">
+        <div class="steps-header">
+            <h2 style="font-size: 5rem;">Map Your Success</h2>
+            <a href="#" class="btn-light">Discover More</a>
+        </div>
+        <div class="steps-grid">
+            <div class="step">
+                <span class="step-num">01</span>
+                <h3 style="margin-bottom: 20px;">Get Started</h3>
+                <p style="color: var(--text-secondary);">With our intuitive setup, you're up and running in minutes.</p>
+            </div>
+            <div class="step">
+                <span class="step-num">02</span>
+                <h3 style="margin-bottom: 20px;">Configure</h3>
+                <p style="color: var(--text-secondary);">Adapt Area to your specific requirements and preferences.</p>
+            </div>
+            <div class="step">
+                <span class="step-num">03</span>
+                <h3 style="margin-bottom: 20px;">Grow</h3>
+                <p style="color: var(--text-secondary);">Make informed decisions to exceed your goals.</p>
+            </div>
+        </div>
+        <img src="3.png" alt="Map View" style="width:100%;margin-top: 6%; border-radius:32px;">
+    </section>
+
+    <section id="contact" class="section-padding container contact">
+        <h2>Connect with us</h2>
+        <p>Schedule a quick call to learn how Area can turn your regional data into a powerful advantage.</p>
+        <a href="#" class="btn-pill" style="padding: 20px 60px; width: 40%;">Learn More ↗</a>
+    </section>
+
+    <footer>
+        <div>
+            <div class="footer-bottom">
+                <a href="#benefits">Benefits</a>
+                <a href="#specs">Specifications</a>
+                <a href="#how-to">how-to</a>
+            </div>
+            <img src="6.png" alt="logo" style="width: 31.75px;height: 70px;"><span>© Area. 2025</span>
+        </div>
+        <div style="font-size: 12px; color: var(--text-secondary);">All Rights Reserved</div>
+    </footer>
+
+</body>
+
+</html>
